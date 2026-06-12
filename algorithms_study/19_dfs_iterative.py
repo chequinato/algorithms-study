@@ -1,55 +1,29 @@
 """19_dfs_iterative.py
 
-Algorithm Study - Graph DFS (Iterative)
-
-This script demonstrates Depth-First Search (DFS) on a graph using an
-explicit stack (iterative approach).
-
-Why iterative?
-- Avoids recursion depth limits.
-- Useful for large graphs.
-
-Graph representation:
-- adjacency list: {node: [neighbor, ...], ...}
-
-Time complexity: O(V + E)
-Space complexity: O(V)
+DFS iterativo percorre o grafo usando uma pilha.
 """
 
-from __future__ import annotations
 
-from typing import Dict, Hashable, List, Set
+def dfs_iterative(grafo, inicio):
+    visitados = set()
+    ordem = []
+    pilha = [inicio]
 
-Node = Hashable
+    while pilha:
+        no = pilha.pop()
 
+        if no not in visitados:
+            visitados.add(no)
+            ordem.append(no)
 
-def dfs_iterative(graph: Dict[Node, List[Node]], start: Node) -> list[Node]:
-    """Return nodes in the order they are visited by iterative DFS."""
-    visited: Set[Node] = set()
-    order: List[Node] = []
+            for vizinho in reversed(grafo[no]):
+                pilha.append(vizinho)
 
-    stack: List[Node] = [start]
-
-    while stack:
-        node = stack.pop()
-        if node in visited:
-            continue
-
-        visited.add(node)
-        order.append(node)
-
-        # To get a deterministic order similar to recursive DFS,
-        # push neighbors in reverse.
-        neighbors = graph.get(node, [])
-        for neighbor in reversed(neighbors):
-            if neighbor not in visited:
-                stack.append(neighbor)
-
-    return order
+    return ordem
 
 
 if __name__ == "__main__":
-    graph = {
+    grafo = {
         "A": ["B", "C"],
         "B": ["D"],
         "C": ["E"],
@@ -57,6 +31,5 @@ if __name__ == "__main__":
         "E": [],
     }
 
-    order = dfs_iterative(graph, "A")
-    print("DFS order starting from 'A':", order)
+    print("Ordem DFS:", dfs_iterative(grafo, "A"))
 
